@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Student Performance Dashboard</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="authPage">
+  <div class="auth-box">
+    <h2>Faculty Login/Register</h2>
+    <input id="loginUser" placeholder="Username">
+    <input id="loginPass" type="password" placeholder="Password">
+    <div class="auth-buttons">
+      <button onclick="login()">Login</button>
+      <button onclick="register()">Register</button>
+    </div>
+    <p id="loginMsg"></p>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="sidebar">
+    <h2>Menu</h2>
+    <button onclick="showSlide('studentSlide')">Students</button>
+    <button onclick="showSlide('marksSlide')">Marks</button>
+    <button onclick="showSlide('attSlide')">Grade</button>
+    <button onclick="showSlide('graphSlide')">Performance Graph</button>
+    <button onclick="showSlide('reportSlide')">Year Report</button>
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <div class="content">
+
+    <!-- STUDENT SLIDE -->
+    <div id="studentSlide" class="slide active" style="background:white;">
+      <h2>Student Data</h2>
+      <input id="stuName" placeholder="Name">
+      <input id="stuRoll" placeholder="Roll No">
+      <select id="stuYear">
+        <option value="">Year</option>
+        <option>1st Year</option>
+        <option>2nd Year</option>
+        <option>3rd Year</option>
+        <option>4th Year</option>
+      </select>
+      <input id="stuBranch" placeholder="Branch">
+      <button onclick="addStudent()">Add Student</button>
+      <br>
+      <input id="searchRoll" placeholder="Search by Roll No">
+      <input id="searchYear" placeholder="Search by Year">
+      <button onclick="searchStudent()">Search</button>
+      <table id="studentTable">
+        <thead><tr><th>Name</th><th>Roll</th><th>Year</th><th>Branch</th><th>Actions</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <!-- MARKS SLIDE -->
+    <div id="marksSlide" class="slide" style="background:white;">
+      <h2>Marks Entry</h2>
+      <div style="margin-bottom:10px;">
+        <select id="marksYear" onchange="populateStudentDropdown(); showStudentMarks();">
+          <option value="">Select Year</option>
+          <option>1st Year</option>
+          <option>2nd Year</option>
+          <option>3rd Year</option>
+          <option>4th Year</option>
+        </select>
+        <select id="marksStudent" onchange="showStudentMarks()">
+          <option value="">Select Student</option>
+        </select>
+        <button onclick="saveMarks()">Save Marks</button>
+      </div>
+
+      <!-- Table at the bottom -->
+      <table id="marksInputTable">
+        <thead>
+          <tr><th>Subject</th><th>Internal (20)</th><th>External (100)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Subject 1</td><td><input class="internalMark" type="number" min="0" max="20"></td><td><input class="externalMark" type="number" min="0" max="100"></td></tr>
+          <tr><td>Subject 2</td><td><input class="internalMark" type="number" min="0" max="20"></td><td><input class="externalMark" type="number" min="0" max="100"></td></tr>
+          <tr><td>Subject 3</td><td><input class="internalMark" type="number" min="0" max="20"></td><td><input class="externalMark" type="number" min="0" max="100"></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- GRADE SLIDE -->
+    <div id="attSlide" class="slide" style="background:white;">
+      <h2>Student Filter by Year & Grade</h2>
+      <div style="margin-bottom:10px;">
+        Select Year:
+        <select id="attYear" onchange="updategradeTable()">
+          <option value="">All Years</option>
+          <option>1st Year</option>
+          <option>2nd Year</option>
+          <option>3rd Year</option>
+          <option>4th Year</option>
+        </select>
+        Select Grade:
+        <select id="attGrade" onchange="updategradeTable()">
+          <option value="all">All Grades</option>
+          <option>A</option>
+          <option>B</option>
+          <option>C</option>
+          <option>D</option>
+          <option>F</option>
+        </select>
+        <button onclick="updatedgrade()">Search</button>
+      </div>
+
+      <table id="attTable">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Roll</th>
+            <th>%</th>
+            <th>Grade</th>
+            <th>Result</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <div style="margin-top:15px; display:flex; gap:20px;">
+        <div class="card">Total Students: <span id="totalAtt">0</span></div>
+        <div class="card">Selected Grade Count: <span id="gradeAtt">0</span></div>
+      </div>
+    </div>
+
+    <!-- GRAPH SLIDE -->
+    <div id="graphSlide" class="slide" style="background:white;">
+      <h2>Year-wise Performance Report</h2>
+      <select id="graphYear"></select>
+      <button onclick="showGraph()">Show Report</button>
+
+      <canvas id="performanceChart" style="margin-top:20px;"></canvas>
+
+      <div id="graphStats" style="margin-top:20px; display:flex; gap:20px;">
+        <div class="card">Total Students: <span id="totalYearStudents">0</span></div>
+        <div class="card">Pass Students: <span id="passYearStudents">0</span></div>
+        <div class="card">Fail Students: <span id="failYearStudents">0</span></div>
+      </div>
+    </div>
+
+    <!-- YEAR REPORT SLIDE -->
+    <div id="reportSlide" class="slide" style="background:white;">
+      <h2>Year Report</h2>
+      <select id="reportYear"></select>
+      <button onclick="showYearReport()">Show Report</button>
+
+      <table id="yearReportTable">
+        <thead>
+          <tr><th>Name</th><th>Roll</th><th>Result</th><th>Suggestions</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <div style="margin-top:15px; display:flex; gap:20px;">
+        <div class="card">Total Students: <span id="totalReportStudents">0</span></div>
+        <div class="card">Pass Students: <span id="passReportStudents">0</span></div>
+        <div class="card">Fail Students: <span id="failReportStudents">0</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

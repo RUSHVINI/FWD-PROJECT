@@ -1,0 +1,134 @@
+body {
+    margin: 0;
+    font-family: Arial;
+    background: white;
+}
+
+/* LOGIN PAGE */
+#authPage {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #00FFFF 0%, #00668b 100%);
+}
+
+.auth-box {
+    width: 320px;
+    padding: 35px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    text-align: center;
+    color: white;
+}
+
+.auth-box input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.25);
+    color: white;
+}
+
+.auth-box input::placeholder {
+    color: #eee;
+}
+
+.auth-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.auth-buttons button {
+    width: 48%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: white;
+    color: black;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.auth-buttons button:hover {
+    opacity: 0.9;
+}
+
+/* APP LAYOUT */
+#app {
+    display: none;
+    height: 100vh;
+    flex-direction: row;
+}
+
+.sidebar {
+    width: 220px;
+    background: #2c3e50;
+    color: white;
+    padding: 20px;
+}
+
+.sidebar button {
+    width: 100%;
+    margin: 8px 0;
+    background: #34495e;
+    padding: 10px;
+    border: none;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.sidebar button:hover {
+    background: #1abc9c;
+}
+
+.content {
+    flex: 1;
+    padding: 20px;
+    overflow: auto;
+}
+
+/* SLIDES */
+.slide { display: none; padding: 20px; border-radius: 10px; }
+.slide.active { display: block; }
+
+/* INPUTS & BUTTONS */
+input, select { width: 200px; padding: 8px; margin: 6px; }
+button { padding: 8px 15px; background: #4400ff; color: white; border: none; cursor: pointer; transition: 0.2s; }
+button:hover { opacity: 0.9; }
+
+/* TABLES */
+table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+th, td { border: 1px solid black; padding: 8px; text-align: center; }
+
+/* TABLE HEADERS GREEN */
+table thead th {
+    background-color:rgb(27, 203, 74); /* light green */
+    color:white;
+    font-weight: bold;
+}
+
+/* STYLES FOR PASS/FAIL */
+.pass { color: green; font-weight: bold; }
+.fail { color: red; font-weight: bold; }
+.attLow { background: #ffeb99; }
+.marksFail { background: #ffdede; }
+.bothFail { background: #f9c3c3; }
+
+/* Make Name and Roll columns green */
+table tbody tr td:nth-child(1),
+table tbody tr td:nth-child(2) {
+    color:black;
+    font-weight: bold;
+}
+
+/* CHART & CARD STYLES */
+canvas { background: white; border-radius: 10px; padding: 10px; }
+.card { padding: 15px; background: white; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); min-width: 150px; text-align: center; font-weight: bold; }
